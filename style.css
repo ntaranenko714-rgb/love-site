@@ -1,0 +1,254 @@
+
+body {color:white;
+    font-family: arial;
+background: linear-gradient(
+        135deg,
+        #ffe4ec,
+        #ffc1d6,
+        #fff0f5
+    );
+
+    color: #8b3a5b;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    margin: 0;
+};
+padding: 30px;
+}
+h1{
+    text-align:center;
+        font-size: 78px;
+}
+button{
+        display: block;
+            margin: 20px auto;
+        background-color: yellow;
+        padding: 30px 60px;
+        border-radius: 50px}
+button:hover {
+        background-color:red;
+}
+
+#heart {
+    width: 400px;
+    height: 360px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    position: relative;
+}
+
+#heart::before {
+    content: "♥";
+    color: red;
+    font-size: 400px;
+    line-height: 360px;
+}
+#heart {
+        transition: transform 0.15s ease;
+    
+}
+#heart:active {
+        transform: scale(0.85);
+}
+#photos{
+    display: none;
+}
+#photos {
+    display: none;
+    text-align: center;
+    margin-top: 30px;
+}
+
+#photos.show {
+    display: block;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#photos img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 10px;
+
+    opacity: 0;
+    animation: photoAppear 0.8s ease forwards;
+    transition: transform 0.3s ease;
+   box-shadow: 0 8px 25px rgba(255, 0, 100, 0.6);;
+}
+#photos img:hover {
+    transform: scale(1.1) !important;
+    cursor: pointer;
+}
+}
+#photos.show img:nth-of-type(1) {
+    animation-delay: 0.2s;
+}
+
+#photos.show img:nth-of-type(2) {
+    animation-delay: 0.8s;
+}
+
+#photos.show img:nth-of-type(3) {
+    animation-delay: 1.4s;
+}
+
+#photos.show img:nth-of-type(4) {
+    animation-delay: 2s;
+}
+
+@keyframes photoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.hearts {
+    position: fixed;
+    bottom: -50px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.hearts span {
+    font-size: 60px;
+    animation: floating 6s linear infinite;
+    margin: 0 5%;
+}
+
+.hearts span:nth-child(2) {
+    animation-delay: 1s;
+}
+
+.hearts span:nth-child(3) {
+    animation-delay: 2s;
+}
+
+.hearts span:nth-child(4) {
+    animation-delay: 3s;
+}
+
+.hearts span:nth-child(5) {
+    animation-delay: 4s;
+}
+
+@keyframes floating {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+.hearts span:nth-child(6) {
+    animation-delay: 1.5s;
+}
+
+.hearts span:nth-child(7) {
+    animation-delay: 2.5s;
+}
+
+.hearts span:nth-child(8) {
+    animation-delay: 3.5s;
+}
+
+.hearts span:nth-child(9) {
+    animation-delay: 4.5s;
+}
+
+.hearts span:nth-child(10) {
+    animation-delay: 5.5s;
+}
+.love-title {
+    color: #d63384;
+    font-size: 35px;
+    text-align: center;
+    margin-top: 80px;
+    text-shadow: 0 3px 10px rgba(214, 51, 132, 0.3);
+    animation: appear 2s ease;
+}
+#loveButton {
+    background: #ff8fb3;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 20px;
+    font-family: 'Dancing Script', cursive;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 100, 150, 0.3);
+    transition: transform 0.3s ease;
+}
+
+#loveButton:hover {
+    transform: scale(1.1);
+}
+
+#loveMessage {
+    color: #d63384;
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    margin-top: 20px;
+}
+/* Настройки для телефонов */
+@media (max-width: 600px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .love-title {
+        font-size: 30px;
+        padding: 0 15px;
+        margin-top: 50px;
+    }
+
+    #photos img {
+        width: min(250px, calc(100vw - 48px));
+        height: min(250px, calc(100vw - 48px));
+        margin: 8px;
+    }
+
+    #loveButton {
+        font-size: 22px;
+        padding: 15px 25px;
+    }
+
+    #loveMessage {
+        font-size: 27px;
+        padding: 0 15px;
+    }
+
+    .hearts span {
+        font-size: 25px;
+    }
+}
